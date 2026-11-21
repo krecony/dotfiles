@@ -104,6 +104,8 @@
 
     osu-lazer-bin
     ghidra
+
+    audacity
   ];
 
   hardware.intelgpu.loadInInitrd = false;
