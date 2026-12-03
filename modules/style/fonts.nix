@@ -1,8 +1,4 @@
-{
-  pkgs,
-  lib,
-  ...
-}:
+{ pkgs, ... }:
 {
   stylix.fonts = with pkgs; {
     serif = {
@@ -26,15 +22,10 @@
     };
   };
 
-  fonts = {
-    # some extra fonts
-    packages =
-      with pkgs;
-      [
-        noto-fonts
-        noto-fonts-cjk-sans
-        hermit
-      ]
-      ++ lib.filter lib.attrsets.isDerivation (lib.attrValues pkgs.nerd-fonts); # all nerd-fonts
-  };
+  fonts.packages = with pkgs; [
+    noto-fonts
+    noto-fonts-cjk-sans
+    hermit
+    nerd-fonts.symbols-only
+  ];
 }
