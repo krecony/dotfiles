@@ -108,6 +108,10 @@
     audacity
   ];
 
+  # Spotifast's font scanner stops before the nested Noto CJK directory in the store.
+  hm.xdg.dataFile."fonts/NotoSansCJK-VF.otf.ttc".source =
+    "${pkgs.noto-fonts-cjk-sans}/share/fonts/opentype/noto-cjk/NotoSansCJK-VF.otf.ttc";
+
   hardware.intelgpu.loadInInitrd = false;
   hardware.intelgpu.vaapiDriver = "intel-media-driver";
 
