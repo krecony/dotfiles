@@ -81,6 +81,8 @@
     tmux.enable = true;
   };
 
+  extra.pico-h.enable = true;
+
   style = {
     desktopEnvironment = "gnome";
     displayServer = "wayland";
