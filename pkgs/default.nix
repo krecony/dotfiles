@@ -1,5 +1,8 @@
 final: prev: {
   gnomeExtensions = prev.gnomeExtensions // {
+    advanced-media-controller = final.callPackage ./advanced-media-controller.nix {
+      inherit (prev.gnomeExtensions) advanced-media-controller;
+    };
     copyous = final.callPackage ./copyous.nix {
       inherit (prev.gnomeExtensions) copyous;
     };
