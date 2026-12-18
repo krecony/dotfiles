@@ -80,7 +80,6 @@ in
           ${cfg.user} = {
             isNormalUser = true;
             useDefaultShell = true;
-            initialHashedPassword = lib.mkDefault "";
             extraGroups = [
               "networkmanager"
               "wheel"
