@@ -117,10 +117,7 @@
   hardware.intelgpu.loadInInitrd = false;
   hardware.intelgpu.vaapiDriver = "intel-media-driver";
 
-  users.users.${config.core.user} = {
-    hashedPasswordFile = "/persist/secrets/pass";
-    hashedPassword = null;
-  };
+  users.users.${config.core.user}.hashedPasswordFile = "/persist/secrets/pass";
 
   hardening = {
     sops.enable = false;

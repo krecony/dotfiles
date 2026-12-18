@@ -52,6 +52,7 @@ in
       };
 
       security = {
+        pam.services.login.allowNullPassword = mkForce false;
         wrappers = mkIf cfg.disableSUIDs (mkMerge [
           {
             su.enable = lib.mkForce false;
