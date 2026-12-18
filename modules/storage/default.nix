@@ -138,36 +138,43 @@ in
     };
   };
 
-  config.assertions = [
-    {
-      assertion = !cfg.enable || lib.hasPrefix "/dev/" cfg.device;
-      message = "storage.device must be an absolute /dev/... disk path.";
-    }
-    {
-      assertion = !cfg.enable || cfg.partitions.esp.name != cfg.partitions.data.name;
-      message = "storage partition names must be distinct.";
-    }
-    {
-      assertion =
-        !cfg.enable || !cfg.fde.encryptBoot || (cfg.fde.enable && config.core.boot.bootloader == "grub");
-      message = "storage.fde.encryptBoot requires FDE and the GRUB bootloader.";
-    }
-    {
-      assertion = !cfg.enable || !cfg.fde.tpm2.enable || (cfg.fde.enable && config.boot.initrd.enable);
-      message = "storage.fde.tpm2.enable requires FDE and an enabled initrd.";
-    }
-    {
-      assertion = !cfg.enable || !cfg.fde.tpm2.measurePcr15 || cfg.fde.tpm2.enable;
-      message = "storage.fde.tpm2.measurePcr15 requires TPM2 unlocking support.";
-    }
-    {
-      assertion =
-        !cfg.impermanence.enable || (cfg.enable && cfg.fde.enable && cfg.btrfs.varLayout == "separate");
-      message = "storage.impermanence requires the enabled encrypted layout with a separate /var subvolume.";
-    }
-    {
-      assertion = !cfg.impermanence.resetRoot || cfg.impermanence.enable;
-      message = "storage.impermanence.resetRoot requires persistence to be enabled.";
-    }
-  ];
+  config = {
+    # monthly scrub
+    services.btrfs.autoScrub = lib.mkIf cfg.enable {
+      enable = true;
+      limit = "1G";
+    };
+    assertions = [
+      {
+        assertion = !cfg.enable || lib.hasPrefix "/dev/" cfg.device;
+        message = "storage.device must be an absolute /dev/... disk path.";
+      }
+      {
+        assertion = !cfg.enable || cfg.partitions.esp.name != cfg.partitions.data.name;
+        message = "storage partition names must be distinct.";
+      }
+      {
+        assertion =
+          !cfg.enable || !cfg.fde.encryptBoot || (cfg.fde.enable && config.core.boot.bootloader == "grub");
+        message = "storage.fde.encryptBoot requires FDE and the GRUB bootloader.";
+      }
+      {
+        assertion = !cfg.enable || !cfg.fde.tpm2.enable || (cfg.fde.enable && config.boot.initrd.enable);
+        message = "storage.fde.tpm2.enable requires FDE and an enabled initrd.";
+      }
+      {
+        assertion = !cfg.enable || !cfg.fde.tpm2.measurePcr15 || cfg.fde.tpm2.enable;
+        message = "storage.fde.tpm2.measurePcr15 requires TPM2 unlocking support.";
+      }
+      {
+        assertion =
+          !cfg.impermanence.enable || (cfg.enable && cfg.fde.enable && cfg.btrfs.varLayout == "separate");
+        message = "storage.impermanence requires the enabled encrypted layout with a separate /var subvolume.";
+      }
+      {
+        assertion = !cfg.impermanence.resetRoot || cfg.impermanence.enable;
+        message = "storage.impermanence.resetRoot requires persistence to be enabled.";
+      }
+    ];
+  };
 }
