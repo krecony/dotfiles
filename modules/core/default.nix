@@ -87,5 +87,28 @@ in
           };
         };
       };
+
+      system.preSwitchChecks.passwordFile =
+        let
+          filePath = config.users.users.${cfg.user}.hashedPasswordFile;
+        in
+        mkIf (filePath != null) ''
+          file=${lib.escapeShellArg filePath}
+
+          if [[ ! -f "$file" || -L "$file" || ! -s "$file" ]]; then
+          	echo "Password file is missing, empty or invalid" >&2
+          	exit 1
+          fi
+
+          if [[ ! "$(${pkgs.coreutils}/bin/stat -c '%u:%a' -- "$file")" =~ ^0:(400|600)$ ]]; then
+          	echo "Password file must be owned by root with mode 0400 or 0600" >&2
+          	exit 1
+          fi
+
+          if ! ${pkgs.gnugrep}/bin/grep -q '[^[:space:]]' -- "$file"; then
+          	echo "Password file contains no password hash" >&2
+          	exit 1
+          fi
+        '';
     };
 }
